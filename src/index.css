@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Serif Bengali", system-ui, -apple-system, sans-serif;
+  --font-bengali: "Noto Serif Bengali", "Plus Jakarta Sans", Georgia, serif;
+  --font-handwritten: "Caveat", cursive;
+
+  --color-ivory: #FAF7F0;
+  --color-cream: #F3EBDD;
+  --color-champagne: #C6A46A;
+  --color-champagne-deep: #96763E;
+  --color-rose-muted: #D9B8B0;
+  --color-warm-white: #FFFEFA;
+  --color-warm-brown: #493C32;
+  --color-warm-brown-muted: #726155;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #493C32;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF7F0;
+    color: #493C32;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.04, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.97, 1.05) rotate(-0.8deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: scale(1.02, 0.98) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(42px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gold-shimmer {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.15);
+  }
+}
+
+.animate-candle-flicker {
+  animation: candle-flicker 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-petal-drift {
+  animation: petal-drift var(--petal-duration, 16s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-gold-shimmer {
+  animation: gold-shimmer var(--shimmer-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--shimmer-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-candle-flicker,
+  .animate-petal-drift,
+  .animate-gold-shimmer {
+    animation: none !important;
+  }
+}

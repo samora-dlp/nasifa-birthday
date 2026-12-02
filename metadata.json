@@ -1,0 +1,6 @@
+{
+  "name": "Nasifa — A Birthday Made With Love",
+  "description": "A personal luxury birthday surprise created with love by Rahat for Nasifa Binte Shiraj (Pakhi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
